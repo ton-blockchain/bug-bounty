@@ -24,7 +24,7 @@ Eligible impacts:
 
 - ✅ Unauthorized manipulation of blockchain state or funds.
 - ✅ Network halts.
-- ✅ Node halts triggered by a single request.
+- ✅ Node halts triggered by a single request only if it is originated from the private or protected overlay.
 
 All other components and impacts are not considered.
 
