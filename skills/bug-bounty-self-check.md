@@ -41,7 +41,7 @@ An eligible core finding must establish at least one of:
 
 - Unauthorized manipulation of blockchain state or funds.
 - A network halt.
-- A node halt triggered by a single request.
+- A node halt triggered by a single request only if it is originated from the private or protected overlay.
 
 An unauthorized state transition is a distinct eligible claim under this README; it need not be relabeled as monetary loss. Identify the violated protocol authorization/invariant and the state change. A harmless representation difference, rejected transaction, or speculative disagreement is not sufficient evidence.
 
