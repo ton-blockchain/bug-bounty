@@ -33,7 +33,7 @@ The absence of `MisbehaviorProof` in Simplex is known and is a low-priority work
 #### Excluded issues
 
 - ❌ All OOM and DDoS attacks.
-- ❌ Any attack initiated by a validator.
+- ❌ Any attack initiated by a validator, collator or protected overlay member.
 - ❌ Attacks requiring prior control of the local host, local files or libraries, runtime parameters, environment variables, startup flags, or other trusted operator inputs.
 - ❌ Attacks requiring previously leaked private information, including private keys for ADNL, wallets, block signing, the control interface, or FullNodeMaster.
 - ❌ Attacks requiring prior control of a majority of otherwise honest validators, including malformed blocks signed by a quorum or invalid network configuration approved by validator voting. `CHECK()` failures and node crashes under a faulty quorum are intentional: halting is preferable to continued operation.
