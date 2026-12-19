@@ -50,7 +50,7 @@ For liveness claims, establish the actual scope: one process, one shard, block p
 Apply these core exclusions even when the underlying behavior is technically real:
 
 - **All OOM and DDoS attacks**, including resource-exhaustion claims recast as another impact. Do not treat claimed fund effects or network stoppage as an exception to this exclusion.
-- **Any validator-initiated attack.** Merely reproducing a bug inside a validator process is different from requiring the attacker to be a validator; identify who can send or construct the trigger.
+- **Any validator, collator or protected overlay member initiated attack.** Merely reproducing a bug inside a validator process is different from requiring the attacker to be a validator; identify who can send or construct the trigger.
 - Prior attacker control of the local host, files, libraries, environment variables, startup flags, runtime parameters, or other trusted operator inputs.
 - Previously leaked private information or keys, including ADNL, wallet, block-signing, control-interface, or FullNodeMaster keys.
 - Prior control of a majority of otherwise honest validators, quorum-signed malformed blocks, or invalid network configuration approved by validator voting. Fail-stop `CHECK()` behavior under such a faulty quorum is intentional.
