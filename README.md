@@ -106,6 +106,7 @@ The absence of `MisbehaviorProof` in Simplex is known and is a low-priority work
 - ❌ Websites and frontends.
 - ❌ SDKs and developer tools.
 - ❌ Toncenter API.
+- ❌ Third-party dependencies. Vulnerabilities originating in third-party libraries or dependencies used by TON, including but not limited to OpenSSL, RocksDB, and their transitive dependencies, are excluded from the bug bounty program, regardless of their severity, disclosure status, or impact on TON. We actively monitor upstream changelogs and security advisories as part of our regular dependency maintenance.
 
 ## Third-Party Products
 
