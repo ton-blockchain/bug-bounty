@@ -65,6 +65,8 @@ Excluded core components include Catchain 1.0; Tonlib; **RLDP 1 and RLDP 2**; DH
 
 An explicitly excluded component does not become eligible merely because its code runs inside an otherwise covered node process.
 
+Third-party dependencies: Exclude vulnerabilities whose root cause lies in third-party libraries or dependencies, including OpenSSL, RocksDB, and their transitive dependencies. This exclusion applies even if the vulnerability is previously undisclosed or directly exploitable through a TON node. Only independent vulnerabilities originating in TON's own integration or usage of these dependencies may qualify, subject to all other eligibility requirements.
+
 An allowed tool is not an eligible target: for example, using Fift locally to demonstrate a production-node bug does not make a compiler defect eligible. Likewise, identify whether an RLDP reference is merely incidental transport for an independent included-component defect, rather than moving an excluded RLDP defect into scope by renaming its impact.
 
 ### MyTonCtrl
