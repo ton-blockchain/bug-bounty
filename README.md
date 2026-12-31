@@ -12,6 +12,15 @@ Most reports are processed within 90 days; LLM-generated spam may cause delays. 
 
 Report validation workflow: [TON Bug Bounty Self Check](skills/bug-bounty-self-check.md).
 
+## Writing a PoC
+
+Aim for **one command per scenario**. List the prerequisites in your PoC's README and show the exact command to run from the package root. For example, a reviewer with a local TON build might run `TON_BUILD=/path/to/ton/build ./poc/run.sh`.
+
+- **Include the script.** Automate the entire scenario so reviewers don't need to run commands in sequence, copy values from files, or ask an AI agent to finish the setup. The script should work without Docker.
+- **Let reviewers choose the build.** Accept a build directory via an argument or environment variable. Record the tested commit in the report. Don't hardcode or check for a specific commit in the script. Don't automatically clone the repository, switch revisions, or rebuild the target.
+- **Prefer an unmodified node.** If a patch is essential, include it separately and explain why it is needed and what it changes.
+- **Make the result easy to verify.** Describe the expected and observed behavior in the README. For example, a local network PoC can start `tontester`, summarize the result, and print the paths to the saved node logs.
+
 ## Scope
 
 ### 1. TON Blockchain Core (C++)

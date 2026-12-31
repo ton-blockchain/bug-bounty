@@ -23,6 +23,8 @@ The program's [README](https://github.com/ton-blockchain/bug-bounty/blob/main/RE
 
 The scope below is intended to accompany the revised **TON Security Bug Bounty** README. Do not combine it with older permissions for testnet, extra-currencies, DHT, compilers, Tonlib, or broader contract lists. If authoritative versions conflict and the applicable policy cannot be established, record the conflict and mark the report not ready. A component name, internal impact category, or old self-check cannot override a program exclusion.
 
+Check source freshness separately from running the PoC. The reviewer needs to establish which revision is eligible, even though the PoC should run against a build of the reviewer's choice.
+
 For every relevant source repository:
 
 - Fetch current upstream code into a suitable checkout without overwriting the researcher's work. Record repository, branch/ref, commit, submodule state, and local modifications.
@@ -127,6 +129,16 @@ Do not run exploit traffic or state-changing tests against public mainnet/testne
 
 When relevant, record a proposed correction and why it addresses the verified mechanism. A submitter's patch is evidence to inspect, not an automatic fix. Do not modify upstream production code or claim a fix was tested when it was not.
 
+### PoC usability
+
+For a supplied PoC, check the [README recommendations](../README.md#writing-a-poc) from a reviewer's perspective:
+
+- After installing the listed prerequisites, can you run each scenario with one documented command and no Docker requirement? Check that the script handles intermediate steps without manual file inspection, copying values, or help from an AI agent.
+- Can you point the script at your own local build without a commit check, automatic clone, checkout, or rebuild? If a node patch is essential, check that it is supplied separately and explain whether it changes the behavior under review.
+- Can you tell from the output whether the issue reproduced? For a local network run, check that the script starts the test network (for example, via `tontester`) and tells you where to find the node logs afterward.
+
+Record any workarounds or missing steps under `Local Reproduction`. Distinguish inconveniences from gaps that prevent verification of the claim.
+
 ## Status and final-verdict vocabulary
 
 Use these exact self-check `Status` values:
@@ -215,10 +227,10 @@ the original allegation from what this assessment actually verified.>
 ## Local Reproduction
 
 - Method and environment: <local build/emulator/isolated network/static analysis>
-- Commands and inputs: <reproducible commands and relative artifact filenames>
+- Commands and inputs: <PoC command and build path if applicable, other commands used, and relative artifact filenames>
 - Expected result: <normal behavior>
 - Observed result: <actual observation, or not reproduced>
-- Controls and logs: <evidence references, or unavailable>
+- Controls and logs: <evidence references and paths to relevant logs, or unavailable>
 - Reproduced: <yes/no/partially/not attempted>
 - Remaining reproduction limits: <none or precise limits>
 - Live-target testing: <not performed; identify any supplied evidence not executed>
@@ -272,7 +284,7 @@ For a ready finding, explain how to package the **original report plus its gener
 
 - Prefer separate report and `self-check-report.md` files, sent together as attachments or packaged in one **`.zip` archive**. A single Markdown document may contain the original report first and the actual self-check document beginning with `# TON Bug Bounty Self-Check Report` afterward, outside code fences.
 - The bot supports report text, `.md`/`.txt`/`.diff` documents, ZIP archives, and secret GitHub Gists. A filename, local path, screenshot, log saying the skill ran, or bare claim of having self-checked is not the generated assessment itself.
-- For ZIP submissions, include `report.md`, `self-check-report.md`, and any supporting text/source files in an unencrypted archive. Supported text files inside folders are also read, and the original ZIP is preserved. Unsupported binary files and nested archives are not extracted for automated review; keep essential evidence in supported text files.
+- For ZIP submissions, include `report.md`, `self-check-report.md`, and any supporting text/source files in an unencrypted archive. If you include a PoC, preserve the relative paths used by its README, script, and inputs. Supported text files inside folders are also read, and the original ZIP is preserved. Unsupported binary files and nested archives are not extracted for automated review; keep essential evidence in supported text files.
 - Keep ZIP submissions within the bot's configured limits. Defaults are 20 extracted text files per ZIP and 1,000,000 bytes for both the uploaded archive and its total extracted text; the batch also has a total text limit. Files exceeding extraction limits may be skipped, so keep both required documents small and avoid unnecessary files.
 - Attach the generated assessment, not this skill's instruction document or an unfilled template.
 - Include one assessment per finding; for a batch, use distinct filenames such as `finding-a.md` and `finding-a-self-check-report.md` and identify the matching original in each assessment. Do not mix one finding's proof with another's scope or verdict.
